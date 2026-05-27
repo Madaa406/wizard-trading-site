@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Deriv Synthetic UI</title>
+
+<style>
+body{
+background:#1c1c1c;
+font-family:Arial;
+color:white;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:400px;
+margin:auto;
+background:#2a2a2a;
+padding:20px;
+border-radius:15px;
+}
+
+h2{
+text-align:center;
+}
+
+.price{
+font-size:40px;
+font-weight:bold;
+text-align:center;
+margin:20px 0;
+}
+
+.digits{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+}
+
+.digits button{
+height:60px;
+border:none;
+border-radius:15px;
+font-size:20px;
+background:white;
+cursor:pointer;
+}
+
+.digits button:hover{
+transform:scale(1.05);
+}
+
+.active{
+background:black !important;
+color:white;
+}
+
+.trade-buttons{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.trade-buttons button{
+flex:1;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:18px;
+color:white;
+cursor:pointer;
+}
+
+.match{
+background:#00c78c;
+}
+
+.differ{
+background:#ff0050;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Volatility 100 (1s)</h2>
+
+<div class="price" id="price">
+974.26
+</div>
+
+<h3>Last Digit Prediction</h3>
+
+<div class="digits">
+
+<button>0</button>
+<button>1</button>
+<button>2</button>
+<button>3</button>
+<button>4</button>
+
+<button class="active">5</button>
+
+<button>6</button>
+<button>7</button>
+<button>8</button>
+<button>9</button>
+
+</div>
+
+<div class="trade-buttons">
+<button class="match">Matches</button>
+<button class="differ">Differs</button>
+</div>
+
+</div>
+
+<script>
+setInterval(function(){
+
+let randomPrice=
+(970+Math.random()*10).toFixed(2);
+
+document.getElementById(
+"price"
+).innerHTML=randomPrice;
+
+},1000);
+</script>
+
+</body>
+</html>
